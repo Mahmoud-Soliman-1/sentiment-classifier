@@ -1,32 +1,26 @@
-# Sentiment Classifier 💬
+# Tweet Sentiment Score
 
-This project focuses on classifying fake data from Twitter (tweets). It aims to determine whether a tweet is positive or negative by analyzing the presence of positive and negative words and calculating the net score. The net score indicates the overall sentiment of the tweet.
+A small Python exercise scores sample tweets by counting positive and negative words.
 
+## Question
+Does a word-list score label each sample tweet as positive or negative, and how does the score relate to retweet counts?
 
+## Data
+`project_twitter_data.csv` contains 19 sample tweets with retweet and reply counts. The README describes the examples as fake data. Positive and negative word lists are included; no upstream source is documented.
 
-# Project Description 📝
-    
-  The project utilizes fake Twitter data stored in a CSV file named "project_twitter_data.csv", which includes the tweet text, the number of retweets, and the number of replies.
-  
-  Positive and negative sentiment words are listed in separate files named "positive_words.txt" and "negative_words.txt".
+## Method
+The notebook strips punctuation, counts words from each list, calculates a net sentiment score, writes `resulting_data.csv`, and plots net score against retweets.
 
-# Implementation Details 🛠️
+## Results
+The repository includes 19 scored output rows. It does not report held-out accuracy or model evaluation, so this is a rule-based demonstration rather than a validated classifier.
 
-1- Strip Punctuation Function: This function removes punctuation from the tweet text using a string.
+## Tools
+Python, pandas, Matplotlib, Jupyter Notebook.
 
-2- get_neg && get_pos: It  determines the number of positive and negative words in the text
+## Files and run instructions
+- [Notebook](sentiment-classifier.ipynb)
+- [Input examples](project_twitter_data.csv)
+- [Scored output](resulting_data.csv)
+- [Positive words](positive_words.txt) and [negative words](negative_words.txt)
 
-3- Resulting Data CSV: The project generates a CSV file named "resulting_data.csv", containing columns for the number of retweets, number of replies, positive score (indicating the presence of happy words), negative score (indicating the presence of angry words), and net score (overall sentiment) for each tweet.
-
-4- Visualization: Additionally, the project produces a graph showing the relationship between the net score and the number of retweets.
-
-
-
-
-# Conclusion 📊
-
-This sentiment classifier provides insights into the sentiment of Twitter tweets, facilitating the identification of positive and negative sentiments within the data. The visualization enhances understanding by illustrating the correlation between sentiment and tweet engagement (retweets).
-
-
-
-
+Open the notebook in Jupyter and run its single code cell from this repository directory.
